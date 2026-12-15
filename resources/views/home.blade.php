@@ -8,7 +8,7 @@
         <section class="hero-stage relative isolate overflow-hidden" aria-label="La collection BZ Homewear"
                  x-data="garmentStage(@js($heroItems))"
                  @keydown.escape.window="close()" @keydown.arrow-right="rotate(1)" @keydown.arrow-left="rotate(-1)">
-            <div class="relative h-[calc(100svh-var(--bz-header-h))] min-h-[640px] max-h-[1100px]">
+            <div class="relative h-[calc(100svh-var(--bz-header-h)-var(--bz-topbar-h))] min-h-[640px] max-h-[1100px]">
                 {{-- Typographie géante en fond --}}
                 <p aria-hidden="true" class="hero-backdrop pointer-events-none absolute inset-x-0 top-[12%] select-none text-center font-display font-semibold uppercase leading-[0.8] tracking-[-0.045em] text-sand-200/60 transition-opacity duration-700 sm:top-[9%]"
                    :class="selected !== null && 'opacity-40'">Home<br>Comfort</p>
@@ -19,9 +19,9 @@
                 {{-- Légendes éditoriales --}}
                 <div class="container-page pointer-events-none absolute inset-x-0 top-6 z-[150] flex justify-between text-2xs font-semibold uppercase tracking-eyebrow text-ink-500 transition-opacity duration-500" :class="selected !== null && 'opacity-0'">
                     <span>Collection 2026 — Automne / Hiver</span>
-                    <span class="hidden sm:inline">Livraison offerte dès {{ format_mad(config('shop.free_shipping_threshold')) }}</span>
+                    <span class="hidden sm:inline">Pyjamas · Ensembles · Peignoirs · Chaussons</span>
                 </div>
-                <span aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 z-[150] hidden origin-center -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-2xs font-semibold uppercase tracking-eyebrow text-ink-400 xl:left-8 lg:block">Paiement à la livraison · Partout au Maroc</span>
+                <span aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 z-[150] hidden origin-center -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap text-2xs font-semibold uppercase tracking-eyebrow text-ink-400 xl:left-8 lg:block">Matières douces · Coupes confortables</span>
                 <span aria-hidden="true" class="pointer-events-none absolute right-4 top-1/2 z-[150] hidden translate-x-1/2 -translate-y-1/2 rotate-90 whitespace-nowrap text-2xs font-semibold uppercase tracking-eyebrow text-ink-400 xl:right-8 lg:block">Glisser pour explorer ⟷</span>
 
                 {{-- Scène : les pièces tournent sur une ellipse --}}

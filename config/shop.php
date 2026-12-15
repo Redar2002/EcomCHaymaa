@@ -12,6 +12,7 @@ return [
 
     // Visuel du hero (chemin dans public/). Remplacez-le par une photo lifestyle (ex. images/hero.jpg).
     'hero_image' => env('SHOP_HERO_IMAGE', 'images/hero-lifestyle.svg'),
+    'logo' => env('SHOP_LOGO', 'images/logo-bz.png'),
     'currency' => 'MAD',
 
     'contact' => [

@@ -20,9 +20,10 @@
     --bz-border: #E6D9D2;
     --bz-ease: cubic-bezier(.22, .61, .36, 1);
     --bz-ease-out: cubic-bezier(.16, 1, .3, 1);
-    --bz-header-h: 4.5rem;
+    --bz-topbar-h: 2.25rem;   /* bandeau d'informations */
+    --bz-header-h: 4.5rem;    /* en-tête collant (mobile : une rangée) */
 }
-@media (min-width: 1024px) { :root { --bz-header-h: 5.5rem; } }
+@media (min-width: 1024px) { :root { --bz-header-h: 8rem; } } /* desktop : rangée logo 5rem + navigation 3rem */
 
 @layer base {
     html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
@@ -51,8 +52,10 @@
     .link-quiet { @apply text-ink-600 transition hover:text-ink-900; }
 
     /* Navigation principale */
-    .nav-link { @apply relative py-2 text-[0.875rem] font-medium text-ink-700 transition hover:text-ink-900
-                       after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-primary-500 after:transition after:duration-300 hover:after:scale-x-100; }
+    .nav-link { @apply relative py-2 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-ink-700 transition hover:text-ink-900
+                       after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-center after:scale-x-0 after:bg-primary-500 after:transition after:duration-300 hover:after:scale-x-100; }
+    .header-action { @apply inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-full px-2.5 text-sm font-medium text-ink-700 transition
+                            hover:bg-ink-900/5 hover:text-ink-900 focus-visible:ring-2 focus-visible:ring-primary-500; }
     .nav-link-active { @apply text-ink-900 after:scale-x-100; }
 
     /* Surfaces */
@@ -161,3 +164,13 @@
 .hero-panel-inner > *:nth-child(4) { animation-delay: 160ms; }
 .hero-panel-inner > *:nth-child(n+5) { animation-delay: 210ms; }
 @keyframes bz-rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+
+/* ─── En-tête : rangée principale, compacte au défilement ─── */
+.site-header .header-main { height: 4.5rem; transition: height .3s var(--bz-ease); }
+.site-header [data-logo] img { width: 2.75rem; height: 2.75rem; }
+@media (min-width: 1024px) {
+    .site-header .header-main { height: 5rem; }
+    .site-header [data-logo] img { width: 3.5rem; height: 3.5rem; }
+    .site-header.is-scrolled .header-main { height: 4rem; }
+    .site-header.is-scrolled [data-logo] img { width: 2.75rem; height: 2.75rem; }
+}

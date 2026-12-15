@@ -61,7 +61,7 @@
     </div>
     <div class="border-t border-white/10">
         <div class="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-cream/50 sm:flex-row">
-            <p>© {{ date('Y') }} BZ Homewear. Tous droits réservés.</p>
+            <p>© {{ date('Y') }} B&amp;Z Homewear. Tous droits réservés.</p>
             <p>Prix en dirhams (MAD) TTC · Paiement à la livraison</p>
         </div>
     </div>
