@@ -27,13 +27,14 @@
         <div class="overflow-x-auto">
             <table class="table-base">
                 <thead>
-                    <tr><th>Commande</th><th>Client</th><th>Articles</th><th>Statut</th><th>E-mail</th><th class="text-right">Total</th></tr>
+                    <tr><th>Commande</th><th>Client</th><th>Articles</th><th>Statut</th><th>E-mail</th><th class="text-right">Total</th><th class="text-right">Actions</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($orders as $order)
-                        <tr>
+                        <tr class="group relative cursor-pointer">
                             <td>
-                                <a href="{{ route('admin.orders.show', $order) }}" class="font-medium text-ink-900 hover:text-primary-700">{{ $order->number }}</a>
+                                {{-- Toute la ligne ouvre la commande --}}
+                                <a href="{{ route('admin.orders.show', $order) }}" class="whitespace-nowrap font-medium text-primary-700 underline-offset-4 after:absolute after:inset-0 group-hover:underline">{{ $order->number }}</a>
                                 <p class="text-xs text-ink-500">{{ $order->created_at->format('d/m/Y H:i') }}</p>
                             </td>
                             <td>{{ $order->customer_name }}<p class="text-xs text-ink-500">{{ \App\Support\Phone::format($order->phone) }} · {{ $order->city }}</p></td>
@@ -46,7 +47,13 @@
                                     <x-badge color="amber" title="{{ $order->confirmation_error }}">En attente</x-badge>
                                 @endif
                             </td>
-                            <td class="text-right font-medium">{{ format_mad($order->total) }}</td>
+                            <td class="whitespace-nowrap text-right font-medium">{{ format_mad($order->total) }}</td>
+                            <td class="whitespace-nowrap">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    @include('admin.orders.partials.status-actions', ['order' => $order, 'compact' => true])
+                                    <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-sm btn-secondary relative z-10">Détails</a>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <x-admin.empty>Aucune commande ne correspond.</x-admin.empty>

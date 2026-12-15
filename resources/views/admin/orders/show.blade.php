@@ -48,21 +48,9 @@
         </div>
 
         <div class="space-y-6">
-            <x-admin.card title="Changer le statut">
-                @if ($order->status->isFinal())
-                    <p class="text-sm text-ink-500">Cette commande est {{ mb_strtolower($order->status->label()) }} : son statut ne peut plus évoluer.</p>
-                @else
-                    <form method="POST" action="{{ route('admin.orders.status', $order) }}" class="space-y-4">
-                        @csrf @method('PATCH')
-                        <x-select name="status" label="Nouveau statut" :options="collect($order->status->allowedTransitions())->mapWithKeys(fn ($s) => [$s->value => $s->label()])" required />
-                        <label class="flex items-center gap-2 text-sm">
-                            <input type="checkbox" name="notify_customer" value="1" checked class="rounded border-ink-200 text-primary-500 focus:ring-primary-200">
-                            Prévenir le client par e-mail
-                        </label>
-                        <p class="text-xs text-ink-500">L'annulation réintègre automatiquement les articles dans le stock.</p>
-                        <x-button class="w-full">Mettre à jour</x-button>
-                    </form>
-                @endif
+            <x-admin.card title="Traiter la commande">
+                <p class="mb-4 flex items-center gap-2 text-sm text-ink-600">Statut actuel : <x-badge :color="$order->status->color()" dot>{{ $order->status->label() }}</x-badge></p>
+                @include('admin.orders.partials.status-actions', ['order' => $order])
             </x-admin.card>
 
             <x-admin.card title="Client">
