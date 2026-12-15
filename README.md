@@ -315,6 +315,11 @@ Si vos produits sont déjà publiés sur **votre propre** compte Instagram, vous
 
 La commande refuse d'écraser un `produits.csv` existant (option `--ecraser` pour forcer).
 
+Légendes sans prix ou beaucoup de publications ? Importez tout masqué avec un prix provisoire, puis corrigez dans l'admin :
+`php artisan shop:from-instagram bz.homewear --regrouper=120 --prix=199 --masquer --ecraser`
+(`--regrouper=120` fusionne en un seul produit les photos publiées à moins de 2 minutes d'écart.)
+Ensuite : Admin → Produits → filtre « Inactif », corrigez nom / prix / catégorie / tailles et cochez « Actif ».
+
 ### Remplacer les visuels de démonstration par des photos
 
 Rangez vos photos (JPG, PNG ou WebP, format portrait de préférence) dans un dossier par catégorie, nommé

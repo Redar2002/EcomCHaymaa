@@ -22,6 +22,9 @@ class ImportInstagram extends Command
         {dossier : Dossier créé par instaloader (ex. bz.homewear)}
         {--sortie= : Dossier du catalogue (défaut : storage/app/catalogue)}
         {--tailles= : Tailles et stock proposés (défaut : « S=5, M=5, L=5, XL=5 »)}
+        {--prix= : Prix à mettre si la légende n’en contient pas (ex. 199)}
+        {--masquer : Importer les produits masqués, à vérifier puis activer dans l’admin}
+        {--regrouper= : Regrouper en un seul produit les publications postées à moins de N secondes d’écart (ex. 120)}
         {--ecraser : Remplacer un produits.csv existant}';
 
     protected $description = 'Prépare le catalogue (CSV + photos) à partir de vos publications Instagram téléchargées';
@@ -70,6 +73,11 @@ class ImportInstagram extends Command
 
             return self::FAILURE;
         }
+        $found = count($posts);
+        if ((int) $this->option('regrouper') > 0) {
+            $posts = $this->group($posts, (int) $this->option('regrouper'));
+        }
+        $defaultPrice = $this->option('prix') !== null && $this->option('prix') !== '' ? $this->money((float) str_replace(',', '.', (string) $this->option('prix'))) : '';
 
         File::ensureDirectoryExists($photosDir);
         $rows = [self::COLUMNS];
@@ -90,6 +98,7 @@ class ImportInstagram extends Command
             [$price, $sale] = $this->prices($caption);
             if ($price === '') {
                 $withoutPrice++;
+                $price = $defaultPrice;
             }
 
             $photos = [];
@@ -110,7 +119,7 @@ class ImportInstagram extends Command
                 implode(' | ', $photos),
                 $this->description($caption),
                 'non',
-                'oui',
+                $this->option('masquer') ? 'non' : 'oui',
             ];
         }
 
@@ -118,11 +127,17 @@ class ImportInstagram extends Command
         File::put($csv, $content);
 
         $count = count($rows) - 1;
-        $this->info("{$count} publication(s) converties en produits.");
+        $this->info("{$found} publication(s) → {$count} produit(s).");
         $this->info("Tableau : {$csv}");
         $this->info("Photos  : {$photosDir}");
-        if ($withoutPrice) {
-            $this->warn("⚠ {$withoutPrice} produit(s) sans prix dans la légende : remplissez la colonne « prix » (sinon la ligne sera refusée).");
+        if ($withoutPrice && $defaultPrice === '') {
+            $this->warn("⚠ {$withoutPrice} produit(s) sans prix dans la légende : remplissez la colonne « prix » (sinon la ligne sera refusée),");
+            $this->warn('  ou relancez avec un prix par défaut : --prix=199 --masquer --ecraser');
+        } elseif ($withoutPrice) {
+            $this->warn("⚠ {$withoutPrice} produit(s) sans prix dans la légende : prix par défaut {$defaultPrice} MAD appliqué, à corriger.");
+        }
+        if ($this->option('masquer')) {
+            $this->line('Les produits seront importés masqués : Admin → Produits → filtre « Inactif », corrigez puis cochez « Actif ».');
         }
         $this->newLine();
         $this->line('Étapes suivantes :');
@@ -160,6 +175,34 @@ class ImportInstagram extends Command
         krsort($posts);
 
         return $posts;
+    }
+
+    /**
+     * Fusionne les publications successives postées à moins de $seconds secondes d'écart
+     * (même article publié en plusieurs photos), si leurs légendes sont identiques ou vides.
+     */
+    private function group(array $posts, int $seconds): array
+    {
+        ksort($posts); // de la plus ancienne à la plus récente
+        $groups = [];
+        $lastKey = null;
+        $lastTime = null;
+        foreach ($posts as $key => $post) {
+            $time = \DateTime::createFromFormat('Y-m-d_H-i-s', substr($key, 0, 19), new \DateTimeZone('UTC'))->getTimestamp();
+            $previous = $lastKey !== null ? $groups[$lastKey] : null;
+            $sameText = $previous && ($post['caption'] === '' || $previous['caption'] === '' || $post['caption'] === $previous['caption']);
+            if ($previous && $sameText && $time - $lastTime <= $seconds) {
+                $groups[$lastKey]['images'] = array_merge($previous['images'], $post['images']);
+                $groups[$lastKey]['caption'] = $previous['caption'] ?: $post['caption'];
+            } else {
+                $groups[$key] = $post;
+                $lastKey = $key;
+            }
+            $lastTime = $time;
+        }
+        krsort($groups);
+
+        return $groups;
     }
 
     /** Première ligne utile de la légende, sans hashtags, mentions, emojis ni prix. */

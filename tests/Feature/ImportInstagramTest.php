@@ -68,4 +68,26 @@ class ImportInstagramTest extends TestCase
         // Pas d'écrasement accidentel des corrections
         $this->artisan('shop:from-instagram', ['dossier' => $this->dir.'/bz.homewear', '--sortie' => $out])->assertFailed();
     }
+
+    public function test_it_groups_photo_series_and_imports_them_hidden_with_a_default_price(): void
+    {
+        // Même article publié en 3 photos séparées, sans légende, puis un autre article 1 heure plus tard
+        $this->instaPost('2025-12-16_16-57-08_UTC', [''], null);
+        $this->instaPost('2025-12-16_16-57-15_UTC', [''], null);
+        $this->instaPost('2025-12-16_16-58-42_UTC', [''], null);
+        $this->instaPost('2025-12-16_18-00-00_UTC', [''], null);
+
+        $out = $this->dir.'/catalogue';
+        $this->artisan('shop:from-instagram', [
+            'dossier' => $this->dir.'/bz.homewear', '--sortie' => $out,
+            '--regrouper' => 120, '--prix' => '199', '--masquer' => true,
+        ])->expectsOutputToContain('4 publication(s) → 2 produit(s).')->assertSuccessful();
+
+        $this->artisan('shop:import-products', ['fichier' => $out.'/produits.csv'])->assertSuccessful();
+
+        $products = Product::orderBy('id')->get();
+        $this->assertCount(2, $products);
+        $this->assertSame([1, 3], $products->map(fn ($p) => $p->images()->count())->sort()->values()->all());
+        $this->assertTrue($products->every(fn ($p) => ! $p->is_active && (float) $p->price === 199.0));
+    }
 }
