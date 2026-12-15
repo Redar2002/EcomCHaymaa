@@ -14,7 +14,7 @@ class ProductSeeder extends Seeder
      * [nom, catégorie, segment, matière, prix, prix promo, vedette, jours depuis création, tailles]
      * Tailles : 'adult' | 'kids' | 'shoes' | 'unique'
      */
-    private const PRODUCTS = [
+    public const PRODUCTS = [
         // Femme
         ['Pyjama satin Rose Poudré', 'pyjamas', 'femme', 'satin', 449, 379, true, 3, 'adult'],
         ['Pyjama coton Fleurs de Lin', 'pyjamas', 'femme', 'coton', 329, null, true, 12, 'adult'],

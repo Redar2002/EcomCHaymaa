@@ -16,6 +16,10 @@ class UserSeeder extends Seeder
         );
         $admin->forceFill(['role' => UserRole::Admin, 'email_verified_at' => now()])->save();
 
+        if (! config('shop.demo_data')) {
+            return; // boutique réelle : seulement le compte administrateur
+        }
+
         User::updateOrCreate(
             ['email' => 'client@bzhomewear.ma'],
             ['name' => 'Salma Bennani', 'phone' => '0612345678', 'password' => 'password'],

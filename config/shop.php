@@ -13,6 +13,9 @@ return [
     // Visuel du hero (chemin dans public/). Remplacez-le par une photo lifestyle (ex. images/hero.jpg).
     'hero_image' => env('SHOP_HERO_IMAGE', 'images/hero-lifestyle.svg'),
     'logo' => env('SHOP_LOGO', 'images/logo-bz.png'),
+
+    // Données de démonstration (produits, commandes, clients fictifs) lors de « db:seed ».
+    'demo_data' => (bool) env('SHOP_DEMO_DATA', true),
     'currency' => 'MAD',
 
     'contact' => [

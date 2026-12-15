@@ -271,6 +271,31 @@ et `resources/css/app.css` (classes de composants) : aucune couleur n'est codée
 - Coloris : le modèle de données ne contient pas de couleur par produit ; le panneau propose donc les **visuels**
   disponibles. Un sélecteur de coloris nécessiterait d'ajouter cette information (ex. colonne `color` sur `product_images`).
 
+### Mettre en ligne vos vrais produits (remplacer la démonstration)
+
+1. Créez le tableau modèle : `php artisan shop:import-products --modele`
+   → `storage/app/catalogue/produits.csv` (s'ouvre dans Excel) et le dossier `storage/app/catalogue/photos/`.
+2. Remplissez une ligne par produit, puis enregistrez en **CSV (séparateur : point-virgule)** :
+
+   | Colonne | Exemple | Remarque |
+   |---|---|---|
+   | nom | Pyjama satin Rose | obligatoire ; sert aussi à retrouver le produit lors d'un nouvel import |
+   | categorie | pyjamas | `pyjamas`, `ensembles-interieur`, `chemises-robes-de-nuit`, `peignoirs`, `chaussons-chaussettes`, `accessoires-cosy` |
+   | pour | femme | `femme`, `homme` ou `enfant` |
+   | matiere | satin | coton, satin, velours, viscose, polaire… |
+   | prix / prix_promo | 449 / 379 | en MAD ; prix_promo vide si pas de promotion |
+   | tailles | S=5, M=8, L=6 | taille=stock ; `Taille unique=10` pour les accessoires |
+   | photos | rose-1.jpg \| rose-2.jpg | fichiers du dossier `photos/` ; la première est la photo principale |
+   | description, vedette, actif | … / oui / oui | vedette = mis en avant sur l'accueil |
+
+3. Vérifiez sans rien modifier : `php artisan shop:import-products --simulation`
+4. Importez et retirez les produits de démonstration : `php artisan shop:import-products --supprimer-demo`
+
+Relancez l'import après chaque modification du tableau : les produits existants sont mis à jour (prix, stock,
+photos). Vous pouvez aussi tout gérer à la main dans l'administration (Produits → Nouveau produit).
+Pour repartir d'une base vierge sans démonstration : `SHOP_DEMO_DATA=false` dans `.env`, puis
+`php artisan migrate:fresh --seed` (crée seulement l'administrateur et les catégories — pensez à changer son mot de passe).
+
 ### Remplacer les visuels de démonstration par des photos
 
 Rangez vos photos (JPG, PNG ou WebP, format portrait de préférence) dans un dossier par catégorie, nommé
