@@ -16,7 +16,7 @@ class ShopController extends Controller
         $filter = new CatalogFilter($request);
 
         $products = $filter->apply(Product::query())
-            ->with(['mainImage', 'category'])
+            ->with(['mainImage', 'images', 'sizes', 'category'])
             ->withTotalStock()
             ->paginate(config('shop.per_page'))
             ->appends($filter->query());

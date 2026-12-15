@@ -211,7 +211,7 @@ class Product extends Model
             ->whereKeyNot($this->id)
             ->where(fn ($q) => $q->where('category_id', $this->category_id)->orWhere('segment', $this->segment))
             ->orderByRaw('CASE WHEN category_id = ? THEN 0 ELSE 1 END', [$this->category_id])
-            ->with(['mainImage', 'category'])
+            ->with(['mainImage', 'images', 'sizes', 'category'])
             ->withTotalStock()
             ->latest()
             ->limit($limit)

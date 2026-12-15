@@ -254,6 +254,23 @@ et `resources/css/app.css` (classes de composants) : aucune couleur n'est codée
   relancez `php artisan migrate:fresh --seed` pour les régénérer. Remplacez l'illustration du hero par une vraie
   photo via `SHOP_HERO_IMAGE`.
 
+### Hero interactif « vêtements flottants »
+
+- **Données** : `App\Services\HeroShowcase` choisit 6 pièces réelles et en stock (pyjama femme, ensemble homme,
+  nuisette satin, peignoir, pyjama enfant, chaussons) ; les prix, tailles et stocks viennent de la base.
+- **Visuels** : un visuel généré (placeholder SVG) est détouré à la volée (`PlaceholderImage::isolate`).
+  Pour de vraies photos, téléversez depuis l'administration des **PNG/WebP détourés sur fond transparent** :
+  ils sont utilisés tels quels, sans autre modification.
+- **Moteur** : `resources/js/modules/garment-stage.js` (requestAnimationFrame, glisser souris/tactile avec inertie,
+  flèches clavier, pause au survol, sélection avec panneau produit, changement de visuel via Web Animations API).
+  L'animation s'arrête quand le hero sort de l'écran ou que l'onglet est masqué.
+- **Panier** : `resources/js/modules/cart.js` appelle la route existante `cart.store` puis anime l'image vers
+  l'icône panier (`motion.js` → `flyToCart`) ; même comportement sur la fiche produit et l'« Ajout rapide » des cartes.
+- **Accessibilité** : `prefers-reduced-motion` coupe rotation, flottement et envol ; pièces focusables au clavier,
+  Échap ferme la présentation.
+- Coloris : le modèle de données ne contient pas de couleur par produit ; le panneau propose donc les **visuels**
+  disponibles. Un sélecteur de coloris nécessiterait d'ajouter cette information (ex. colonne `color` sur `product_images`).
+
 ## 9. Sécurité
 
 - CSRF sur tous les formulaires et appels AJAX (en-tête `X-CSRF-TOKEN`).

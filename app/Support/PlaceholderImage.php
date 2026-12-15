@@ -43,6 +43,41 @@ class PlaceholderImage
 SVG;
     }
 
+    /**
+     * Isole le vêtement d'un visuel généré par make() : supprime le fond, le halo, l'ombre et la signature,
+     * puis recadre sur la silhouette. Sert au hero « vêtements flottants ».
+     * Renvoie null si le SVG ne provient pas de ce générateur (vraie photo : on l'utilise telle quelle).
+     */
+    public static function isolate(string $svg): ?string
+    {
+        if (! str_contains($svg, 'BZ HOMEWEAR') || ! preg_match('/viewBox="0 0 800 (\d+)"/', $svg, $m)) {
+            return null;
+        }
+
+        $vh = (int) $m[1];
+        $cy = (int) round($vh * 0.47);
+        $scale = $vh < 1000 ? 0.82 : 1;
+        // Boîte englobante des silhouettes : x ∈ [-260 ; 260], y ∈ [-345 ; 325] autour du centre.
+        $x = (int) round(400 - 270 * $scale);
+        $y = (int) round($cy - 350 * $scale);
+        $w = (int) round(540 * $scale);
+        $h = (int) round(680 * $scale);
+
+        $svg = preg_replace([
+            '/<rect width="800"[^>]*\/>/',
+            '/<circle cx="400"[^>]*\/>/',
+            '/<ellipse cx="400"[^>]*\/>/',
+            '/<text[^>]*>.*?<\/text>/s',
+        ], '', $svg, 1);
+
+        return preg_replace(
+            ['/ width="\d+" height="\d+"/', '/viewBox="0 0 800 \d+"/'],
+            ['', "viewBox=\"{$x} {$y} {$w} {$h}\""],
+            $svg,
+            1,
+        );
+    }
+
     private static function shape(string $shape, string $detail): string
     {
         $stitch = 'fill="none" stroke="'.$detail.'" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" opacity=".8"';

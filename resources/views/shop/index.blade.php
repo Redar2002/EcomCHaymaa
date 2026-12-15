@@ -180,7 +180,7 @@
                     @else
                         <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3">
                             @foreach ($products as $product)
-                                <x-product-card :product="$product" />
+                                <x-product-card :product="$product" data-reveal style="--reveal-delay: {{ $loop->index % 3 * 70 }}ms" />
                             @endforeach
                         </div>
                         <div class="mt-14">{{ $products->links() }}</div>

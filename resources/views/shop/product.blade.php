@@ -32,7 +32,7 @@
                     <div class="relative flex-1 overflow-hidden rounded-3xl bg-cream-200">
                         @if ($images->isNotEmpty())
                             <button type="button" @click="open = true" class="group block w-full cursor-zoom-in" aria-label="Agrandir l'image">
-                                <img :src="images[current].url" :alt="images[current].alt" src="{{ $images[0]['url'] }}" alt="{{ $product->name }}" class="aspect-[4/5] w-full object-cover transition duration-700 ease-soft group-hover:scale-[1.02]">
+                                <img data-fly-source :src="images[current].url" :alt="images[current].alt" src="{{ $images[0]['url'] }}" alt="{{ $product->name }}" class="aspect-[4/5] w-full object-cover transition duration-700 ease-soft group-hover:scale-[1.02]">
                                 <span class="pointer-events-none absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-ink-800 shadow-soft backdrop-blur transition group-hover:scale-105"><x-icon name="zoom" class="h-4 w-4" /></span>
                             </button>
                             <template x-if="images.length > 1">
@@ -193,7 +193,7 @@
                 @include('partials.section-heading', ['eyebrow' => 'À découvrir', 'title' => 'Vous aimerez aussi', 'text' => null, 'link' => route('shop.index', ['categorie' => $product->category->slug]), 'linkLabel' => 'Voir la catégorie'])
                 <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
                     @foreach ($related as $item)
-                        <x-product-card :product="$item" />
+                        <x-product-card :product="$item" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms" />
                     @endforeach
                 </div>
             </section>

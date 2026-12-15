@@ -10,7 +10,7 @@ class HomeController extends Controller
 {
     public function __invoke(): View
     {
-        $base = fn () => Product::active()->with(['mainImage', 'category'])->withTotalStock();
+        $base = fn () => Product::active()->with(['mainImage', 'images', 'sizes', 'category'])->withTotalStock();
 
         return view('home', [
             'featuredCategories' => Category::featured()->ordered()->withCount(['products' => fn ($q) => $q->active()])->take(6)->get(),

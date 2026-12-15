@@ -1,27 +1,9 @@
 import Alpine from 'alpinejs';
+import { addToBag, request } from './modules/cart';
+import { initReveal } from './modules/motion';
+import garmentStage from './modules/garment-stage';
 
-const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content;
-
-async function request(url, method = 'POST', body = {}) {
-    const response = await fetch(url, {
-        method,
-        headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            'X-CSRF-TOKEN': csrf(),
-            'X-Requested-With': 'XMLHttpRequest',
-        },
-        body: method === 'GET' ? undefined : JSON.stringify(body),
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-        const message = data.message
-            || (data.errors && Object.values(data.errors)[0]?.[0])
-            || (response.status === 419 ? 'Votre session a expiré, veuillez recharger la page.' : 'Une erreur est survenue.');
-        throw new Error(message);
-    }
-    return data;
-}
+document.documentElement.classList.add('js');
 
 document.addEventListener('alpine:init', () => {
     // Notifications « toast »
@@ -40,7 +22,7 @@ document.addEventListener('alpine:init', () => {
     // Compteur du panier dans l'en-tête
     Alpine.store('cart', { count: Number(document.body.dataset.cartCount || 0) });
 
-    // Fiche produit : taille, quantité, ajout AJAX
+    // Fiche produit : taille, quantité, ajout AJAX (+ envol de l'image principale vers le panier)
     Alpine.data('addToCart', ({ url, productId, sizes, max }) => ({
         size: sizes.length === 1 && sizes[0].stock > 0 ? sizes[0].size : null,
         quantity: 1,
@@ -70,15 +52,37 @@ document.addEventListener('alpine:init', () => {
             this.loading = true;
             this.error = null;
             try {
-                const data = await request(url, 'POST', { product_id: productId, size: this.size, quantity: this.quantity });
-                Alpine.store('cart').count = data.cart.count;
-                Alpine.store('toasts').push(data.message, 'success');
-                window.dispatchEvent(new CustomEvent('cart-updated', { detail: data.cart }));
+                const source = this.$refs.fly || document.querySelector('[data-fly-source]');
+                await addToBag(Alpine, { url, productId, size: this.size, quantity: this.quantity, source });
             } catch (e) {
                 this.error = e.message;
                 Alpine.store('toasts').push(e.message, 'error');
             } finally {
                 this.loading = false;
+            }
+        },
+    }));
+
+    // Carte produit : ajout rapide (taille unique → ajout direct, sinon choix de la taille sur l'image)
+    Alpine.data('quickAdd', ({ productId, sizes }) => ({
+        open: false,
+        loading: null,
+        get available() {
+            return sizes.filter((s) => s.stock > 0);
+        },
+        trigger() {
+            if (this.available.length === 1) return this.add(this.available[0].size);
+            this.open = !this.open;
+        },
+        async add(size) {
+            this.loading = size;
+            try {
+                await addToBag(Alpine, { productId, size, source: this.$refs.fly });
+                this.open = false;
+            } catch (e) {
+                Alpine.store('toasts').push(e.message, 'error');
+            } finally {
+                this.loading = null;
             }
         },
     }));
@@ -114,7 +118,16 @@ document.addEventListener('alpine:init', () => {
             }
         },
     }));
+
+    // Hero interactif de la page d'accueil
+    garmentStage(Alpine);
 });
 
 window.Alpine = Alpine;
 Alpine.start();
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReveal);
+} else {
+    initReveal();
+}

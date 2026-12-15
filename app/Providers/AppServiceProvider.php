@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\ContactMessage;
 use App\Models\User;
 use App\Services\Cart\CartService;
+use App\Services\HeroShowcase;
 use App\Services\Payment\PaymentManager;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -37,6 +38,9 @@ class AppServiceProvider extends ServiceProvider
             $view->with('cartCount', app(CartService::class)->count());
             $view->with('navCategories', once(fn () => Category::ordered()->get(['id', 'name', 'slug'])));
         });
+
+        // Pièces du hero interactif de la page d'accueil (données réelles du catalogue).
+        View::composer('home', fn ($view) => $view->with('heroItems', app(HeroShowcase::class)->items()));
 
         View::composer('layouts.admin', function ($view) {
             $view->with('unreadMessages', ContactMessage::unread()->count());

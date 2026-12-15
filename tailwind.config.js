@@ -9,7 +9,8 @@ import forms from '@tailwindcss/forms';
  * camel  : camel doux, détails              #D9AA80
  * sage   : vert sauge, accents apaisants    #A9C8BE
  * primary: turquoise profond, interactions  #1E847F  (≈ 10-15 %, jamais en grands aplats)
- * ink    : noir élégant & neutres de texte  #171717
+ * ink    : noir élégant & neutres de texte  #171717 (texte secondaire #716D71, bordures #E6D9D2)
+ * Les mêmes valeurs sont exposées en variables CSS (--bz-*) dans resources/css/app.css.
  *
  * Contrastes (WCAG AA) : texte courant en ink-700+ ; texte secondaire en ink-500 minimum ;
  * liens / petits textes turquoise en primary-700 ; boutons : blanc sur primary-500 (4,5:1).
@@ -73,13 +74,14 @@ export default {
                     700: '#3F5D54',
                     DEFAULT: '#A9C8BE',
                 },
+                line: '#E6D9D2',
                 ink: {
                     50: '#F7F4F0',
-                    100: '#EFEAE3',
-                    200: '#E2DBD1',
+                    100: '#EEE5DF',
+                    200: '#E6D9D2',
                     300: '#CBC2B7',
                     400: '#A39A90',
-                    500: '#736C65',
+                    500: '#716D71',
                     600: '#5A544E',
                     700: '#403C38',
                     800: '#262423',

@@ -1,5 +1,5 @@
 {{-- Titre de section : $eyebrow, $title, $text (optionnel), $link / $linkLabel (optionnels) --}}
-<div class="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-12">
+<div data-reveal class="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-12">
     <div class="max-w-xl">
         @isset($eyebrow)<p class="eyebrow">{{ $eyebrow }}</p>@endisset
         <h2 class="section-title mt-3">{{ $title }}</h2>
