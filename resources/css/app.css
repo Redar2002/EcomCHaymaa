@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-sand-100 text-sand-800 antialiased; }
+    h1, h2, h3, h4 { @apply font-display text-sand-900; }
+    [x-cloak] { display: none !important; }
+}
+
+@layer components {
+    .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+    .card { @apply rounded-3xl bg-white shadow-soft; }
+    .link { @apply font-medium text-primary-600 underline-offset-4 hover:underline; }
+    .form-label { @apply mb-1.5 block text-sm font-medium text-sand-700; }
+    .form-control {
+        @apply block w-full rounded-2xl border-sand-300 bg-white px-4 py-2.5 text-sand-800 shadow-sm
+               placeholder:text-sand-400 focus:border-primary-400 focus:ring-primary-300;
+    }
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-sand-300 bg-white px-3 py-1.5 text-sm
+               text-sand-700 transition hover:border-primary-300 hover:text-primary-600;
+    }
+    .chip-active { @apply border-primary-500 bg-primary-50 text-primary-700; }
+    .section-title { @apply font-display text-2xl font-semibold text-sand-900 sm:text-3xl; }
+    .prose-cosy p { @apply mb-4 leading-relaxed text-sand-700; }
+    .prose-cosy h2 { @apply mb-3 mt-8 text-xl font-semibold; }
+    .prose-cosy ul { @apply mb-4 list-disc space-y-1 pl-6 text-sand-700; }
+}
