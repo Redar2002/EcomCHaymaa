@@ -32,8 +32,8 @@
                         <button type="button" data-garment class="garment group absolute left-1/2 top-[41%] w-[clamp(150px,47vw,240px)] sm:top-[43%] sm:w-[clamp(170px,19vw,400px)]"
                                 @click="pick({{ $i }})" @mouseenter="hovered = {{ $i }}" @mouseleave="hovered = null" @focus="hovered = {{ $i }}" @blur="hovered = null"
                                 aria-label="Découvrir {{ $item['name'] }} — {{ $item['price'] }}">
-                            <span class="block aspect-[27/34]">
-                                <img src="{{ $item['images'][0] }}" alt="" draggable="false" class="h-full w-full object-contain" @if ($i < 3) fetchpriority="high" @else loading="lazy" @endif>
+                            <span class="block aspect-[27/34] {{ $item['photo'] ? 'garment-photo overflow-hidden rounded-[1.25rem] bg-cream-200' : '' }}">
+                                <img src="{{ $item['images'][0] }}" alt="" draggable="false" class="h-full w-full {{ $item['photo'] ? 'object-cover' : 'object-contain' }}" @if ($i < 3) fetchpriority="high" @else loading="lazy" @endif>
                             </span>
                             <span class="pointer-events-none absolute -bottom-7 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-2xs font-semibold uppercase tracking-eyebrow text-ink-700 transition duration-300"
                                   :class="hovered === {{ $i }} && selected === null && ! dragging ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'">
@@ -90,10 +90,10 @@
                                     <p class="text-xs font-medium text-ink-500">Visuels</p>
                                     <div class="mt-2 flex gap-2">
                                         <template x-for="(src, j) in current.images" :key="j">
-                                            <button type="button" @click="showView(j)" class="h-14 w-12 overflow-hidden rounded-lg bg-cream-200 p-1 transition"
+                                            <button type="button" @click="showView(j)" class="h-14 w-12 overflow-hidden rounded-lg bg-cream-200 transition" :class="! current.photo && 'p-1'"
                                                     :class="view === j ? 'ring-2 ring-ink-900 ring-offset-2 ring-offset-cream-50' : 'opacity-70 hover:opacity-100'"
                                                     :aria-label="'Visuel ' + (j + 1)" :aria-pressed="view === j">
-                                                <img :src="src" alt="" class="h-full w-full object-contain">
+                                                <img :src="src" alt="" class="h-full w-full" :class="current.photo ? 'object-cover' : 'object-contain'">
                                             </button>
                                         </template>
                                     </div>

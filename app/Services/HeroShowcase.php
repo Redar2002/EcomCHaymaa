@@ -73,7 +73,9 @@ class HeroShowcase
             'discount' => $onSale ? $product->discountPercent() : null,
             'stock' => $product->totalStock(),
             'sizes' => $product->sizes->map(fn ($s) => ['size' => $s->size, 'stock' => $s->stock])->values()->all(),
-            'images' => $product->images->map(fn (ProductImage $img) => $this->cutout($img))->values()->all(),
+            'images' => $images = $product->images->map(fn (ProductImage $img) => $this->cutout($img))->values()->all(),
+            // Vraie photo (non détourée) : présentée comme une carte photo plutôt qu'en silhouette flottante.
+            'photo' => ! str_starts_with($images[0] ?? '', 'data:'),
             'url' => route('products.show', $product),
         ];
     }

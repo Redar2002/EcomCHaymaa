@@ -174,3 +174,7 @@
     .site-header.is-scrolled .header-main { height: 4rem; }
     .site-header.is-scrolled [data-logo] img { width: 2.75rem; height: 2.75rem; }
 }
+
+/* Hero : vraies photos (non détourées) présentées en cartes */
+.garment-photo { box-shadow: 0 30px 50px -24px rgba(23, 23, 23, .35), 0 2px 6px rgba(23, 23, 23, .06); }
+.garment-photo img { filter: none; }

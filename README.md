@@ -271,6 +271,20 @@ et `resources/css/app.css` (classes de composants) : aucune couleur n'est codée
 - Coloris : le modèle de données ne contient pas de couleur par produit ; le panneau propose donc les **visuels**
   disponibles. Un sélecteur de coloris nécessiterait d'ajouter cette information (ex. colonne `color` sur `product_images`).
 
+### Remplacer les visuels de démonstration par des photos
+
+Rangez vos photos (JPG, PNG ou WebP, format portrait de préférence) dans un dossier par catégorie, nommé
+d'après le slug : `storage/app/photos/pyjamas/`, `ensembles-interieur/`, `chemises-robes-de-nuit/`, `peignoirs/`,
+`chaussons-chaussettes/`, `accessoires-cosy/`. Puis :
+
+```bash
+php artisan shop:import-photos --replace
+```
+
+Chaque produit reçoit 2 photos (`--per-product=3` pour en mettre plus), réparties parmi celles du dossier ;
+la première devient le visuel de la catégorie. `--replace` supprime uniquement les visuels générés (SVG).
+Dans le hero, les vraies photos s'affichent en cartes photo ; des PNG détourés restent « flottants ».
+
 ## 9. Sécurité
 
 - CSRF sur tous les formulaires et appels AJAX (en-tête `X-CSRF-TOKEN`).
