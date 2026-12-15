@@ -178,7 +178,7 @@
                             <x-button :href="route('shop.index')" variant="outline" class="mt-6">Réinitialiser les filtres</x-button>
                         </div>
                     @else
-                        <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3">
+                        <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3 2xl:grid-cols-4">
                             @foreach ($products as $product)
                                 <x-product-card :product="$product" data-reveal style="--reveal-delay: {{ $loop->index % 3 * 70 }}ms" />
                             @endforeach

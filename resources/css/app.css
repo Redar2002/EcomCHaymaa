@@ -38,7 +38,8 @@
 
 @layer components {
     /* Mise en page */
-    .container-page { @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10; }
+    /* Largeur : occupe l'écran jusqu'à 1680 px (grands moniteurs), marges qui grandissent avec la fenêtre. */
+    .container-page { @apply mx-auto w-full max-w-[1680px] px-5 sm:px-8 lg:px-12 2xl:px-16; }
     .section { @apply py-16 sm:py-20 lg:py-24; }
 
     /* Typographie */

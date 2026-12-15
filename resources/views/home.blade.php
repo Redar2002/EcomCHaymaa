@@ -8,7 +8,7 @@
         <section class="hero-stage relative isolate overflow-hidden" aria-label="La collection BZ Homewear"
                  x-data="garmentStage(@js($heroItems))"
                  @keydown.escape.window="close()" @keydown.arrow-right="rotate(1)" @keydown.arrow-left="rotate(-1)">
-            <div class="relative h-[calc(100svh-var(--bz-header-h))] min-h-[640px] max-h-[980px]">
+            <div class="relative h-[calc(100svh-var(--bz-header-h))] min-h-[640px] max-h-[1100px]">
                 {{-- Typographie géante en fond --}}
                 <p aria-hidden="true" class="hero-backdrop pointer-events-none absolute inset-x-0 top-[12%] select-none text-center font-display font-semibold uppercase leading-[0.8] tracking-[-0.045em] text-sand-200/60 transition-opacity duration-700 sm:top-[9%]"
                    :class="selected !== null && 'opacity-40'">Home<br>Comfort</p>
@@ -29,7 +29,7 @@
                      @pointerdown="down($event)" @pointermove.window="move($event)" @pointerup.window="up()" @pointercancel.window="up()"
                      @click.self="close()">
                     @foreach ($heroItems as $i => $item)
-                        <button type="button" data-garment class="garment group absolute left-1/2 top-[41%] w-[clamp(150px,47vw,240px)] sm:top-[43%] sm:w-[clamp(170px,19vw,285px)]"
+                        <button type="button" data-garment class="garment group absolute left-1/2 top-[41%] w-[clamp(150px,47vw,240px)] sm:top-[43%] sm:w-[clamp(170px,19vw,400px)]"
                                 @click="pick({{ $i }})" @mouseenter="hovered = {{ $i }}" @mouseleave="hovered = null" @focus="hovered = {{ $i }}" @blur="hovered = null"
                                 aria-label="Découvrir {{ $item['name'] }} — {{ $item['price'] }}">
                             <span class="block aspect-[27/34]">
@@ -68,7 +68,7 @@
                 <div x-show="selected !== null" x-cloak
                      x-transition:enter="transition duration-500 ease-soft" x-transition:enter-start="opacity-0"
                      x-transition:leave="transition duration-200" x-transition:leave-end="opacity-0"
-                     class="hero-panel absolute inset-x-0 bottom-0 z-[210] max-h-[60%] overflow-y-auto rounded-t-3xl bg-cream-50/95 px-5 pb-6 pt-5 shadow-lift backdrop-blur-md md:inset-x-auto md:bottom-auto md:right-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] md:top-1/2 md:max-h-[92%] md:w-[24rem] md:-translate-y-1/2 md:rounded-2xl md:bg-cream-50/80 md:p-8 lg:w-[26rem]"
+                     class="hero-panel absolute inset-x-0 bottom-0 z-[210] max-h-[60%] overflow-y-auto rounded-t-3xl bg-cream-50/95 px-5 pb-6 pt-5 shadow-lift backdrop-blur-md md:inset-x-auto md:bottom-auto md:right-8 lg:right-12 2xl:right-[max(4rem,calc((100vw-1680px)/2+4rem))] md:top-1/2 md:max-h-[92%] md:w-[24rem] md:-translate-y-1/2 md:rounded-2xl md:bg-cream-50/80 md:p-8 lg:w-[26rem]"
                      role="dialog" aria-labelledby="hero-panel-title">
                     <template x-if="current">
                         <div class="hero-panel-inner">

@@ -69,7 +69,7 @@ export default (Alpine) => Alpine.data('garmentStage', (items) => ({
     },
 
     radius() {
-        return this.mobile ? this.w * 0.38 : Math.min(this.w * 0.3, 470);
+        return this.mobile ? this.w * 0.38 : Math.min(this.w * 0.3, 640);
     },
 
     start() {
