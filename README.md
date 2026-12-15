@@ -296,6 +296,25 @@ photos). Vous pouvez aussi tout gérer à la main dans l'administration (Produit
 Pour repartir d'une base vierge sans démonstration : `SHOP_DEMO_DATA=false` dans `.env`, puis
 `php artisan migrate:fresh --seed` (crée seulement l'administrateur et les catégories — pensez à changer son mot de passe).
 
+### Récupérer vos produits depuis votre compte Instagram
+
+Si vos produits sont déjà publiés sur **votre propre** compte Instagram, vous pouvez en faire un brouillon de catalogue :
+
+1. Installez instaloader (Python) : `pip install instaloader`
+2. Téléchargez vos publications (photos + légendes) :
+   `instaloader --no-videos --no-metadata-json --no-compress-json bz.homewear`
+   Si Instagram demande une connexion : ajoutez `--login=bz.homewear`.
+3. Convertissez le dossier obtenu en tableau + photos :
+   `php artisan shop:from-instagram C:\chemin\vers\bz.homewear`
+   → `storage/app/catalogue/produits.csv` et `storage/app/catalogue/photos/`.
+   Une publication = un produit ; le nom (1re ligne de la légende), le prix (« 299 dh », « 399dh au lieu de 450dh »),
+   la catégorie, le public (femme/homme/enfant) et la matière sont **devinés** à partir de la légende.
+4. Ouvrez le tableau dans Excel : corrigez les noms, prix, catégories, tailles et stocks (le stock proposé
+   « S=5, M=5, L=5, XL=5 » n'est qu'un exemple) et supprimez les lignes qui ne sont pas des produits.
+5. `php artisan shop:import-products --simulation`, puis `php artisan shop:import-products --supprimer-demo`.
+
+La commande refuse d'écraser un `produits.csv` existant (option `--ecraser` pour forcer).
+
 ### Remplacer les visuels de démonstration par des photos
 
 Rangez vos photos (JPG, PNG ou WebP, format portrait de préférence) dans un dossier par catégorie, nommé
