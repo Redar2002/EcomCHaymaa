@@ -1,5 +1,5 @@
 <x-guest-layout title="Nouveau mot de passe">
-    <h1 class="font-display text-3xl font-semibold">Nouveau mot de passe</h1>
+    <h1 class="display-title text-4xl">Nouveau mot de passe</h1>
     <form method="POST" action="{{ route('password.store') }}" class="mt-8 space-y-5">
         @csrf
         <input type="hidden" name="token" value="{{ $request->route('token') }}">

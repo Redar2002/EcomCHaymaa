@@ -10,5 +10,5 @@
 
     @include('emails.partials.button', ['url' => $trackingUrl, 'label' => 'Suivre ma commande'])
 
-    <p style="margin:0;font-size:13px;color:#8a6f60;line-height:1.6;">Une question ? Répondez simplement à cet e-mail ou écrivez-nous sur WhatsApp ({{ config('shop.contact.whatsapp') }}).</p>
+    <p style="margin:0;font-size:13px;color:#736C65;line-height:1.6;">Une question ? Répondez simplement à cet e-mail ou écrivez-nous sur WhatsApp ({{ config('shop.contact.whatsapp') }}).</p>
 </x-mail-layout>

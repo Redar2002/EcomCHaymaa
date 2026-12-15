@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" role="img" aria-label="Intérieur cosy : fauteuil, plaid, pile de pyjamas pliés et plante près d'une fenêtre">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EEE3"/><stop offset="1" stop-color="#EFE2D2"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".65"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEAE5"/><stop offset="1" stop-color="#C3DAD2"/></linearGradient>
+    <linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDC7A4"/><stop offset="1" stop-color="#DDAE85"/></linearGradient>
+    <pattern id="stripes" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="34" height="34" fill="#FBF7F1"/><rect width="10" height="34" fill="#1E847F" opacity=".85"/></pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#wall)"/>
+  <!-- fenêtre en arche -->
+  <path d="M520 140 a210 210 0 0 1 420 0 V760 H520 Z" fill="url(#win)"/>
+  <path d="M540 150 a190 190 0 0 1 380 0 V740 H540 Z" fill="none" stroke="#FBF7F1" stroke-width="14"/>
+  <path d="M730 -40 V740 M540 420 H920" stroke="#FBF7F1" stroke-width="12"/>
+  <path d="M560 760 L940 760 L1000 1250 L420 1250 Z" fill="url(#light)" opacity=".55"/>
+  <!-- sol -->
+  <rect y="980" width="1000" height="270" fill="#E7D3BE"/>
+  <rect y="980" width="1000" height="6" fill="#D9C0A6"/>
+  <ellipse cx="420" cy="1150" rx="380" ry="46" fill="#C9A989" opacity=".35" filter="url(#sh)"/>
+  <!-- tapis -->
+  <path d="M90 1100 Q500 1060 910 1100 L950 1200 Q500 1240 50 1200 Z" fill="#F7EFE4"/>
+  <path d="M110 1125 Q500 1090 890 1125" fill="none" stroke="#D9AA80" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <!-- lampe -->
+  <path d="M170 1100 V470" stroke="#171717" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120 1104 H220" stroke="#171717" stroke-width="9" stroke-linecap="round"/>
+  <path d="M95 470 L245 470 L215 360 L125 360 Z" fill="#FBF7F1" stroke="#D9AA80" stroke-width="4"/>
+  <ellipse cx="170" cy="480" rx="120" ry="40" fill="#FFF6E5" opacity=".7" filter="url(#sh)"/>
+  <!-- plante -->
+  <path d="M860 1100 L930 1100 L915 960 L875 960 Z" fill="#171717"/>
+  <g fill="#7FA89B">
+    <path d="M895 960 C860 860 820 820 770 800 C820 850 850 900 890 962Z"/>
+    <path d="M897 960 C900 840 930 780 980 740 C950 820 930 880 902 962Z" fill="#6F978B"/>
+    <path d="M893 960 C840 900 800 900 760 910 C810 930 850 950 892 964Z" fill="#A9C8BE"/>
+    <path d="M899 960 C930 900 975 885 1000 890 C970 910 940 935 900 964Z" fill="#A9C8BE"/>
+    <path d="M896 958 C880 880 880 820 900 760 C905 830 905 890 898 960Z" fill="#557A6F"/>
+  </g>
+  <!-- fauteuil -->
+  <path d="M250 640 Q250 560 330 560 L640 560 Q720 560 720 640 L720 900 L250 900 Z" fill="url(#chair)"/>
+  <path d="M200 760 Q200 700 260 700 L300 700 L300 960 L210 960 Q200 960 200 950 Z" fill="#E4B892"/>
+  <path d="M670 700 L710 700 Q770 700 770 760 L770 950 Q770 960 760 960 L670 960 Z" fill="#E4B892"/>
+  <rect x="270" y="830" width="430" height="120" rx="22" fill="#F0CFAF"/>
+  <path d="M260 960 L250 1060 M720 960 L730 1060" stroke="#7E5737" stroke-width="12" stroke-linecap="round"/>
+  <!-- coussin -->
+  <path d="M330 640 Q420 600 520 640 Q540 720 520 800 Q420 830 330 800 Q310 720 330 640 Z" fill="#A9C8BE"/>
+  <path d="M345 655 Q420 625 505 655" fill="none" stroke="#FBF7F1" stroke-width="3" opacity=".7"/>
+  <!-- plaid rayé -->
+  <path d="M560 600 Q640 590 690 620 L700 920 Q660 960 600 940 Q585 780 560 600 Z" fill="url(#stripes)"/>
+  <path d="M600 940 l-6 28 M620 946 l-4 28 M640 948 l-2 28 M660 944 l0 28 M680 936 l2 28" stroke="#1E847F" stroke-width="3" stroke-linecap="round"/>
+  <!-- tabouret + pile de vêtements pliés -->
+  <ellipse cx="430" cy="1085" rx="110" ry="18" fill="#7E5737"/>
+  <path d="M345 1088 L330 1160 M515 1088 L530 1160 M430 1100 L430 1165" stroke="#7E5737" stroke-width="10" stroke-linecap="round"/>
+  <rect x="340" y="1040" width="180" height="40" rx="12" fill="#ECC19C"/>
+  <rect x="350" y="1004" width="164" height="38" rx="12" fill="#1E847F"/>
+  <rect x="345" y="968" width="172" height="38" rx="12" fill="#FBF7F1" stroke="#E2DBD1" stroke-width="2"/>
+  <path d="M360 987 H500" stroke="#D9AA80" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="356" y="934" width="152" height="36" rx="12" fill="#A9C8BE"/>
+  <!-- tasse -->
+  <rect x="455" y="890" width="44" height="44" rx="8" fill="#FBF7F1" stroke="#171717" stroke-width="4"/>
+  <path d="M499 900 q22 0 22 14 q0 14 -22 14" fill="none" stroke="#171717" stroke-width="4"/>
+  <path d="M468 878 q-8 -14 0 -26 M484 876 q-8 -14 0 -26" fill="none" stroke="#A39A90" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <!-- chaussons -->
+  <path d="M620 1150 q-6 -40 34 -44 q42 -2 46 34 q2 22 -34 24 q-40 2 -46 -14z" fill="#D9AA80"/>
+  <path d="M700 1162 q-6 -40 34 -44 q42 -2 46 34 q2 22 -34 24 q-40 2 -46 -14z" fill="#D9AA80"/>
+  <path d="M640 1118 q20 -10 44 0 M720 1130 q20 -10 44 0" fill="none" stroke="#FBF7F1" stroke-width="5" stroke-linecap="round"/>
+</svg>

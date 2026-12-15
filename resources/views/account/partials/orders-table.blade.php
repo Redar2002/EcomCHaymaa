@@ -1,20 +1,21 @@
 <div class="overflow-hidden rounded-3xl bg-white shadow-soft">
-    <table class="w-full text-left text-sm">
-        <thead class="bg-sand-100 text-xs uppercase tracking-wider text-sand-600">
+    <table class="table-base">
+        <thead>
             <tr>
-                <th class="px-5 py-3">Commande</th>
-                <th class="hidden px-5 py-3 sm:table-cell">Date</th>
-                <th class="px-5 py-3">Statut</th>
-                <th class="px-5 py-3 text-right">Total</th>
+                <th scope="col">Commande</th>
+                <th scope="col" class="hidden sm:table-cell">Date</th>
+                <th scope="col">Statut</th>
+                <th scope="col" class="text-right">Total</th>
             </tr>
         </thead>
-        <tbody class="divide-y divide-sand-200">
+        <tbody>
             @foreach ($orders as $order)
-                <tr class="hover:bg-sand-50">
-                    <td class="px-5 py-4"><a href="{{ route('account.orders.show', $order) }}" class="font-semibold text-primary-600 hover:underline">{{ $order->number }}</a></td>
-                    <td class="hidden px-5 py-4 text-sand-600 sm:table-cell">{{ $order->created_at->translatedFormat('d M Y') }}</td>
-                    <td class="px-5 py-4"><x-badge :color="$order->status->color()">{{ $order->status->label() }}</x-badge></td>
-                    <td class="px-5 py-4 text-right font-medium">{{ format_mad($order->total) }}</td>
+                <tr class="group relative">
+                    <td><a href="{{ route('account.orders.show', $order) }}" class="font-medium text-ink-900 after:absolute after:inset-0 group-hover:text-primary-700">{{ $order->number }}</a>
+                        <span class="mt-0.5 block text-xs text-ink-500 sm:hidden">{{ $order->created_at->translatedFormat('d M Y') }}</span></td>
+                    <td class="hidden text-ink-500 sm:table-cell">{{ $order->created_at->translatedFormat('d M Y') }}</td>
+                    <td><x-badge :color="$order->status->color()" dot>{{ $order->status->label() }}</x-badge></td>
+                    <td class="text-right font-medium tabular-nums text-ink-900">{{ format_mad($order->total) }}</td>
                 </tr>
             @endforeach
         </tbody>

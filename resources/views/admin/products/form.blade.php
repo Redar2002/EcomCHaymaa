@@ -38,7 +38,7 @@
                                remove(i) { this.rows.splice(i, 1) },
                                apply(key) { const existing = this.rows.filter(r => r.size); this.rows = this.presets[key].map(s => existing.find(r => r.size === s) || { size: s, stock: 0 }) } }">
                     <div class="mb-4 flex flex-wrap items-center gap-2 text-sm">
-                        <span class="text-sand-600">Préremplir :</span>
+                        <span class="text-ink-500">Préremplir :</span>
                         <button type="button" class="chip" @click="apply('adult')">Adulte XS→XXL</button>
                         <button type="button" class="chip" @click="apply('kids')">Enfant</button>
                         <button type="button" class="chip" @click="apply('shoes')">Pointures</button>
@@ -50,7 +50,7 @@
                             <div class="flex items-center gap-2">
                                 <input type="text" :name="`sizes[${i}][size]`" x-model="row.size" placeholder="Taille (ex. M)" class="form-control" aria-label="Taille" maxlength="20">
                                 <input type="number" :name="`sizes[${i}][stock]`" x-model.number="row.stock" min="0" class="form-control w-32" aria-label="Stock">
-                                <button type="button" @click="remove(i)" class="rounded-full p-2 text-sand-500 hover:bg-red-50 hover:text-red-600" aria-label="Retirer la taille"><x-icon name="trash" class="h-4 w-4" /></button>
+                                <button type="button" @click="remove(i)" class="rounded-full p-2 text-ink-500 hover:bg-red-50 hover:text-red-600" aria-label="Retirer la taille"><x-icon name="trash" class="h-4 w-4" /></button>
                             </div>
                         </template>
                     </div>
@@ -65,7 +65,7 @@
                 @if ($editing && $product->images->isNotEmpty())
                     <div class="mb-5 grid grid-cols-3 gap-3 sm:grid-cols-5">
                         @foreach ($product->images as $image)
-                            <div class="group relative overflow-hidden rounded-2xl bg-sand-200">
+                            <div class="group relative overflow-hidden rounded-2xl bg-ink-100">
                                 <img src="{{ $image->url() }}" alt="" class="aspect-[4/5] w-full object-cover">
                                 @if ($loop->first)<x-badge color="dark" class="absolute left-2 top-2">Principale</x-badge>@endif
                                 <div class="absolute right-1 top-1 rounded-full bg-white/90">
@@ -76,18 +76,18 @@
                     </div>
                 @endif
                 <div x-data="{ previews: [] }">
-                    <label for="images" class="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-sand-300 px-6 py-10 text-center transition hover:border-primary-400 hover:bg-primary-50/40">
-                        <x-icon name="photo" class="h-10 w-10 text-sand-400" />
+                    <label for="images" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-ink-300 bg-cream-100/60 px-6 py-10 text-center transition hover:border-primary-400 hover:bg-primary-50/40">
+                        <x-icon name="photo" class="h-10 w-10 text-ink-400" />
                         <span class="mt-2 font-medium">Ajouter des images</span>
-                        <span class="text-xs text-sand-500">JPG, PNG ou WebP · 4 Mo max par image · 8 à la fois</span>
+                        <span class="text-xs text-ink-500">JPG, PNG ou WebP · 4 Mo max par image · 8 à la fois</span>
                     </label>
                     <input id="images" type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple class="sr-only"
                            @change="previews = Array.from($event.target.files).map(f => ({ name: f.name, url: URL.createObjectURL(f) }))">
                     <div x-show="previews.length" x-cloak class="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
                         <template x-for="p in previews" :key="p.url">
-                            <figure class="overflow-hidden rounded-2xl bg-sand-200">
+                            <figure class="overflow-hidden rounded-2xl bg-ink-100">
                                 <img :src="p.url" :alt="p.name" class="aspect-[4/5] w-full object-cover">
-                                <figcaption class="truncate px-2 py-1 text-xs text-sand-600" x-text="p.name"></figcaption>
+                                <figcaption class="truncate px-2 py-1 text-xs text-ink-500" x-text="p.name"></figcaption>
                             </figure>
                         </template>
                     </div>
@@ -110,13 +110,13 @@
                 <div class="space-y-4">
                     <label class="flex items-center gap-3 text-sm">
                         <input type="hidden" name="is_active" value="0">
-                        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active)) class="h-5 w-5 rounded-md border-sand-300 text-primary-500 focus:ring-primary-300">
-                        <span><span class="font-medium">Actif</span><br><span class="text-sand-500">Visible dans la boutique</span></span>
+                        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active)) class="h-5 w-5 rounded-md border-ink-200 text-primary-500 focus:ring-primary-200">
+                        <span><span class="font-medium">Actif</span><br><span class="text-ink-500">Visible dans la boutique</span></span>
                     </label>
                     <label class="flex items-center gap-3 text-sm">
                         <input type="hidden" name="is_featured" value="0">
-                        <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured)) class="h-5 w-5 rounded-md border-sand-300 text-primary-500 focus:ring-primary-300">
-                        <span><span class="font-medium">Mis en avant</span><br><span class="text-sand-500">Affiché dans « Les plus aimés »</span></span>
+                        <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured)) class="h-5 w-5 rounded-md border-ink-200 text-primary-500 focus:ring-primary-200">
+                        <span><span class="font-medium">Mis en avant</span><br><span class="text-ink-500">Affiché dans « Les plus aimés »</span></span>
                     </label>
                 </div>
             </x-admin.card>

@@ -1,7 +1,7 @@
 <section>
     <header>
-        <h2 class="text-lg font-semibold">Mot de passe</h2>
-        <p class="mt-1 text-sm text-sand-600">Utilisez un mot de passe long et unique pour sécuriser votre compte.</p>
+        <h2 class="text-lg font-medium">Mot de passe</h2>
+        <p class="mt-1 text-sm text-ink-500">Utilisez un mot de passe long et unique pour sécuriser votre compte.</p>
     </header>
     <form method="post" action="{{ route('password.update') }}" class="mt-6 max-w-xl space-y-5">
         @csrf
@@ -12,7 +12,7 @@
         <div class="flex items-center gap-4">
             <x-button>Mettre à jour</x-button>
             @if (session('status') === 'password-updated')
-                <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2500)" class="text-sm text-emerald-700">Mot de passe modifié.</p>
+                <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2500)" class="text-sm text-sage-700">Mot de passe modifié.</p>
             @endif
         </div>
     </form>

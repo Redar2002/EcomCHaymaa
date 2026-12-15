@@ -1,8 +1,8 @@
 <x-app-layout title="Conditions générales de vente">
-    <div class="container-page prose-cosy max-w-3xl py-12">
+    <div class="container-page prose-cosy max-w-3xl py-12 sm:py-16">
         <x-breadcrumbs :items="['CGV' => null]" />
-        <h1 class="mb-8 mt-6 font-display text-4xl font-semibold">Conditions générales de vente</h1>
-        <p class="text-sm text-sand-500">Dernière mise à jour : {{ now()->translatedFormat('F Y') }}</p>
+        <h1 class="display-title mb-4 mt-8">Conditions générales de vente</h1>
+        <p class="text-sm text-ink-500">Dernière mise à jour : {{ now()->translatedFormat('F Y') }}</p>
 
         <h2>1. Objet</h2>
         <p>Les présentes conditions régissent les ventes réalisées sur le site BZ Homewear entre BZ Homewear ({{ config('shop.contact.address') }}) et toute personne effectuant un achat (« le client »).</p>

@@ -14,14 +14,14 @@
                 <x-textarea name="description" label="Description" :value="$category->description" rows="3" class="sm:col-span-2" />
                 <label class="flex items-center gap-3 text-sm sm:col-span-2">
                     <input type="hidden" name="is_featured" value="0">
-                    <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $category->is_featured)) class="h-5 w-5 rounded-md border-sand-300 text-primary-500 focus:ring-primary-300">
+                    <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $category->is_featured)) class="h-5 w-5 rounded-md border-ink-200 text-primary-500 focus:ring-primary-200">
                     <span><span class="font-medium">Mettre en vedette</span> — affichée sur la page d'accueil</span>
                 </label>
             </div>
         </x-admin.card>
         <x-admin.card title="Image">
             <div x-data="{ preview: @js($category->imageUrl()) }" class="flex flex-wrap items-start gap-5">
-                <div class="h-32 w-32 overflow-hidden rounded-2xl bg-sand-200">
+                <div class="h-32 w-32 overflow-hidden rounded-2xl bg-ink-100">
                     <img x-show="preview" :src="preview" alt="" class="h-full w-full object-cover">
                 </div>
                 <div class="space-y-3">
@@ -29,7 +29,7 @@
                            class="block text-sm file:mr-4 file:rounded-full file:border-0 file:bg-primary-50 file:px-4 file:py-2 file:font-semibold file:text-primary-700 hover:file:bg-primary-100">
                     @error('image')<p class="text-sm font-medium text-red-600">{{ $message }}</p>@enderror
                     @if ($editing && $category->image_path)
-                        <label class="flex items-center gap-2 text-sm text-sand-600"><input type="checkbox" name="remove_image" value="1" class="rounded border-sand-300 text-primary-500"> Supprimer l'image actuelle</label>
+                        <label class="flex items-center gap-2 text-sm text-ink-500"><input type="checkbox" name="remove_image" value="1" class="rounded border-ink-200 text-primary-500"> Supprimer l'image actuelle</label>
                     @endif
                 </div>
             </div>

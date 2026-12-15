@@ -1,18 +1,18 @@
 <x-app-layout title="Contact">
-    <div class="container-page py-12">
-        <x-breadcrumbs :items="['Contact' => null]" />
-        <div class="mt-6 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+    <div class="container-page py-12 sm:py-16">
+                <div class="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
             <div>
-                <h1 class="font-display text-4xl font-semibold">Une question ? Parlons-en !</h1>
-                <p class="mt-4 text-sand-700">Taille, livraison, échange… notre équipe vous répond avec plaisir, généralement sous 24 h (jours ouvrés).</p>
+                <x-breadcrumbs :items="['Contact' => null]" />
+                <p class="eyebrow mt-6">Contact</p><h1 class="display-title mt-3">Une question ? Parlons-en !</h1>
+                <p class="lead mt-4">Taille, livraison, échange… notre équipe vous répond avec plaisir, généralement sous 24 h (jours ouvrés).</p>
                 <ul class="mt-8 space-y-4">
-                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 text-primary-600"><x-icon name="phone" /></span><div><p class="text-sm text-sand-600">Téléphone</p><p class="font-semibold">{{ config('shop.contact.phone') }}</p></div></li>
-                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600"><x-icon name="whatsapp" /></span><div><p class="text-sm text-sand-600">WhatsApp</p><p class="font-semibold">{{ config('shop.contact.whatsapp') }}</p></div></li>
-                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-500"><x-icon name="instagram" /></span><div><p class="text-sm text-sand-600">Instagram</p><a href="{{ config('shop.contact.instagram_url') }}" target="_blank" rel="noopener" class="font-semibold hover:text-primary-600">{{ '@'.config('shop.contact.instagram') }}</a></div></li>
-                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand-200 text-sand-700"><x-icon name="map-pin" /></span><div><p class="text-sm text-sand-600">Adresse</p><p class="font-semibold">{{ config('shop.contact.address') }}</p></div></li>
+                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-ink-700 shadow-ring"><x-icon name="phone" class="h-5 w-5" /></span><div><p class="text-sm text-ink-500">Téléphone</p><p class="font-medium text-ink-900">{{ config('shop.contact.phone') }}</p></div></li>
+                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-ink-700 shadow-ring"><x-icon name="whatsapp" class="h-5 w-5" /></span><div><p class="text-sm text-ink-500">WhatsApp</p><p class="font-medium text-ink-900">{{ config('shop.contact.whatsapp') }}</p></div></li>
+                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-ink-700 shadow-ring"><x-icon name="instagram" class="h-5 w-5" /></span><div><p class="text-sm text-ink-500">Instagram</p><a href="{{ config('shop.contact.instagram_url') }}" target="_blank" rel="noopener" class="font-medium text-ink-900 hover:text-primary-700">{{ '@'.config('shop.contact.instagram') }}</a></div></li>
+                    <li class="flex items-center gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-ink-700 shadow-ring"><x-icon name="map-pin" class="h-5 w-5" /></span><div><p class="text-sm text-ink-500">Adresse</p><p class="font-medium text-ink-900">{{ config('shop.contact.address') }}</p></div></li>
                 </ul>
             </div>
-            <form method="POST" action="{{ route('contact.store') }}" class="space-y-5 rounded-4xl bg-white p-6 shadow-soft sm:p-8">
+            <form method="POST" action="{{ route('contact.store') }}" class="space-y-5 rounded-3xl bg-white p-6 shadow-soft sm:p-10">
                 @csrf
                 <x-flash />
                 <div class="grid gap-5 sm:grid-cols-2">
@@ -28,7 +28,7 @@
                     <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
                 </div>
                 <input type="hidden" name="form_token" value="{{ $formToken }}">
-                <x-button variant="gradient" size="lg" class="w-full sm:w-auto" icon="mail">Envoyer le message</x-button>
+                <x-button variant="primary" size="lg" class="w-full sm:w-auto" icon="mail">Envoyer le message</x-button>
             </form>
         </div>
     </div>

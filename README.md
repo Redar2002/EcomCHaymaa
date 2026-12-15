@@ -136,6 +136,7 @@ Variables propres à la boutique :
 | `SHOP_CONTACT_INBOX`  | Reçoit les messages du formulaire de contact                     |
 | `SHOP_PHONE`, `SHOP_WHATSAPP`, `SHOP_ADDRESS` | Coordonnées affichées (à compléter)      |
 | `SHOP_SHIPPING_FEE`, `SHOP_FREE_SHIPPING_THRESHOLD` | 35 MAD, offerts dès 500 MAD        |
+| `SHOP_HERO_IMAGE`     | Visuel du hero et des pages de connexion (chemin dans `public/`, par défaut `images/hero-lifestyle.svg`) |
 
 Après modification de `.env` en production : `php artisan config:cache`.
 
@@ -214,8 +215,10 @@ config/shop.php       frais et seuil de livraison, quantité max, délai « Nouv
                       coordonnées, villes, tailles, matières, moyens de paiement
 resources/views/
 ├── components/       button, product-card, badge, alert, modal, input, select, textarea, price, icon,
-│                     breadcrumbs, confirm-delete, flash, toasts, logo, admin/*
-├── layouts/          app, admin, guest
+│                     breadcrumbs, confirm-delete, flash, toasts, logo, account-layout, admin/*
+├── partials/         section-heading, newsletter, checkout-steps, cart-totals, shipping-progress,
+│                     order-summary, order-timeline
+├── layouts/          app (+ partials/header, footer, head), admin, guest
 └── errors/           403, 404, 419, 429, 500, 503 (autonomes, sans dépendance à la base)
 ```
 
@@ -225,7 +228,33 @@ et recalculés au moment de la commande. Les prix (normal et promo) sont éditab
 
 Helper de prix : `format_mad(1299)` → `1 299,00 MAD`.
 
-## 8. Sécurité
+## 8. Identité visuelle & design system
+
+Ambiance premium, minimaliste et chaleureuse. Tout est centralisé dans `tailwind.config.js` (palette, typos, ombres)
+et `resources/css/app.css` (classes de composants) : aucune couleur n'est codée en dur dans les vues.
+
+| Rôle                         | Couleur Tailwind | Valeur    | Part visée |
+|------------------------------|------------------|-----------|------------|
+| Fonds chaleureux             | `cream`          | `#FBF7F1` | 50–60 %    |
+| Beige sable (surfaces)       | `sand`           | `#ECC19C` | avec cream |
+| Neutres, texte, noir élégant | `ink`            | `#171717` | 20–25 %    |
+| Turquoise (actions, liens)   | `primary`        | `#1E847F` | 10–15 %    |
+| Camel (détails, eyebrows)    | `camel`          | `#D9AA80` | 5–10 %     |
+| Vert sauge (apaisant)        | `sage`           | `#A9C8BE` | accents    |
+
+- **Typographies** : Poppins pour les titres (`font-display`), Inter pour le texte (`font-sans`).
+- **Classes de composants** : `.btn` + `.btn-primary|dark|secondary|outline|soft|ghost|danger|light` et
+  `.btn-sm|md|lg` ; `.form-label`, `.form-control`, `.form-hint`, `.form-error` ; `.card`, `.chip`, `.chip-active`,
+  `.table-base`, `.eyebrow`, `.display-title`, `.section-title`, `.lead`, `.link`, `.container-page`, `.section`.
+- **Composants Blade** : `<x-button variant="primary" icon="bag">`, `<x-badge color="green" dot>`,
+  `<x-alert type="success" title="…">`, `<x-input icon="mail">`, `<x-product-card>`, `<x-admin.stat-card tone="sage">`…
+- **Accessibilité** : contrastes AA (texte courant `ink-700`, liens `primary-700`), focus visibles,
+  `prefers-reduced-motion` respecté, libellés ARIA sur la navigation, les filtres et la galerie.
+- Les visuels produits de démonstration (SVG générés par `PlaceholderImage`) suivent la palette :
+  relancez `php artisan migrate:fresh --seed` pour les régénérer. Remplacez l'illustration du hero par une vraie
+  photo via `SHOP_HERO_IMAGE`.
+
+## 9. Sécurité
 
 - CSRF sur tous les formulaires et appels AJAX (en-tête `X-CSRF-TOKEN`).
 - Rate limiting : panier (60/min), commande (10/min), suivi (10/min), newsletter (5/min), contact (3/min et 20/jour),
@@ -239,7 +268,7 @@ Helper de prix : `format_mad(1299)` → `1 299,00 MAD`.
 - Uploads : images uniquement (`jpg`, `png`, `webp`, 4 Mo max), stockées hors du code.
 - Échappement Blade systématique ; requêtes paramétrées (y compris pour le filtre de prix).
 
-## 9. Ajouter Stripe plus tard
+## 10. Ajouter Stripe plus tard
 
 L'architecture de paiement est prête :
 

@@ -3,9 +3,9 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ $title ? $title.' · ' : '' }}{{ config('shop.name') }}</title>
 <meta name="description" content="{{ $description ?? 'BZ Homewear — pyjamas, loungewear, peignoirs et chaussons pour femme, homme et enfant. Livraison partout au Maroc, paiement à la livraison.' }}">
-<meta name="theme-color" content="#E8622A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23E8622A'/%3E%3Cstop offset='1' stop-color='%23F2A6B8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='24' fill='white'%3EBZ%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FBF7F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23FBF7F1'/%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%23171717' stroke-width='1.5'/%3E%3Cpath d='M20 5a15 15 0 0 1 0 30' fill='none' stroke='%231E847F' stroke-width='2'/%3E%3Ctext x='20' y='25' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='%23171717'%3EBZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 @vite(['resources/css/app.css', 'resources/js/app.js'])

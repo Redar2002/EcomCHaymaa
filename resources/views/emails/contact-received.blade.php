@@ -4,5 +4,5 @@
     @if ($contactMessage->phone)
         <p style="margin:0 0 4px;"><strong>Téléphone :</strong> {{ $contactMessage->phone }}</p>
     @endif
-    <div style="margin-top:16px;padding:16px;background:#FBF4EC;border-radius:12px;line-height:1.6;white-space:pre-line;">{{ $contactMessage->message }}</div>
+    <div style="margin-top:16px;padding:16px;background:#FBF7F1;border-radius:12px;line-height:1.6;white-space:pre-line;">{{ $contactMessage->message }}</div>
 </x-mail-layout>

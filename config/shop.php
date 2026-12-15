@@ -8,7 +8,10 @@ return [
     |--------------------------------------------------------------------------
     */
     'name' => env('SHOP_NAME', 'BZ Homewear'),
-    'tagline' => 'Le confort à la maison',
+    'tagline' => 'Le confort à la maison, avec élégance',
+
+    // Visuel du hero (chemin dans public/). Remplacez-le par une photo lifestyle (ex. images/hero.jpg).
+    'hero_image' => env('SHOP_HERO_IMAGE', 'images/hero-lifestyle.svg'),
     'currency' => 'MAD',
 
     'contact' => [

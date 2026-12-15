@@ -4,19 +4,19 @@
     </x-admin.page-header>
     <div class="grid gap-6 xl:grid-cols-3">
         <x-admin.card title="Message" class="xl:col-span-2">
-            <div class="whitespace-pre-line leading-relaxed text-sand-800">{{ $message->message }}</div>
+            <div class="whitespace-pre-line leading-relaxed text-ink-800">{{ $message->message }}</div>
         </x-admin.card>
         <div class="space-y-6">
             <x-admin.card title="Expéditeur">
                 <dl class="space-y-3 text-sm">
-                    <div><dt class="text-sand-500">Nom</dt><dd class="font-medium">{{ $message->name }}</dd></div>
-                    <div><dt class="text-sand-500">E-mail</dt><dd class="font-medium">{{ $message->email }}</dd></div>
-                    @if ($message->phone)<div><dt class="text-sand-500">Téléphone</dt><dd class="font-medium">{{ \App\Support\Phone::format($message->phone) }}</dd></div>@endif
+                    <div><dt class="text-ink-500">Nom</dt><dd class="font-medium">{{ $message->name }}</dd></div>
+                    <div><dt class="text-ink-500">E-mail</dt><dd class="font-medium">{{ $message->email }}</dd></div>
+                    @if ($message->phone)<div><dt class="text-ink-500">Téléphone</dt><dd class="font-medium">{{ \App\Support\Phone::format($message->phone) }}</dd></div>@endif
                 </dl>
                 <div class="mt-5 flex flex-col gap-2">
                     <x-button :href="'mailto:'.$message->email.'?subject='.rawurlencode('Re: '.$message->subject)" icon="mail">Répondre par e-mail</x-button>
                     @if ($wa = $message->whatsappUrl())
-                        <x-button :href="$wa.'?text='.rawurlencode('Bonjour '.$message->name.', merci pour votre message à BZ Homewear. ')" variant="secondary" target="_blank" rel="noopener" class="!text-emerald-700">
+                        <x-button :href="$wa.'?text='.rawurlencode('Bonjour '.$message->name.', merci pour votre message à BZ Homewear. ')" variant="secondary" target="_blank" rel="noopener" class="!text-sage-700">
                             <x-icon name="whatsapp" class="h-4 w-4" /> Répondre sur WhatsApp
                         </x-button>
                     @endif
